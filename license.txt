@@ -1,0 +1,16 @@
+FIXLAB - MOBILE REPAIR LEARNING PLATFORM
+LICENSE AGREEMENT
+
+1. GRANT OF LICENSE: This software is provided for educational and diagnostic purposes only. Users are granted a non-exclusive license to use the FIXLAB suite for learning mobile hardware repair.
+
+2. RESTRICTIONS: 
+   - You may not reverse engineer, decompile, or disassemble the hardware viewer engine.
+   - Unauthorized distribution or commercial hosting of the schematic assets is strictly prohibited.
+   - Modification of core application binaries is not permitted.
+
+3. DISCLAIMER: FIXLAB is not responsible for any physical damage caused to hardware while following learning materials. Repairs are performed at the user's own risk.
+
+4. AUTOMATIC UPDATES: The application may check for and download updates to ensure security and the latest schematic data.
+
+Copyright © 2026 FIXLAB. All rights reserved.
+Developed by Dynamic Phillic.

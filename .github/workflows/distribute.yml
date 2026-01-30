@@ -1,0 +1,43 @@
+name: FixLab Cloud Distribution
+
+on:
+  push:
+    tags:
+      - 'v*' # Trigger build on version tags like v1.0.0
+
+jobs:
+  release:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Frontend Dependencies
+        run: cd frontend && npm install
+
+      - name: Build Static Frontend
+        run: cd frontend && npm run build
+
+      - name: Install Root Dependencies
+        run: npm install
+
+      - name: Apply Path Correction
+        run: node electron/fix-paths.js
+
+      - name: Build & Publish Release
+        uses: samuelmeuli/action-electron-builder@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          release: true
+          # The -mw flag is handled automatically by the action based on the OS matrix

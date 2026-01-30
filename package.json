@@ -1,0 +1,71 @@
+{
+  "name": "electron_soft",
+  "version": "1.0.0",
+  "description": "FixLab - Mobile Repair Learning Platform",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run backend-dev\" \"npm run frontend-dev\" \"npm run electron-dev\"",
+    "backend-dev": "cd backend && cross-env PORT=5001 node server.js",
+    "frontend-dev": "cd frontend && npm run dev -- -p 3001",
+    "electron-dev": "wait-on http://localhost:3001 && electron .",
+    "build": "cd frontend && npm run build && cd .. && node electron/fix-paths.js && npx electron-builder --win",
+    "build:all": "cd frontend && npm run build && cd .. && node electron/fix-paths.js && npx electron-builder -mw",
+    "clean-dev": "npx rimraf frontend/.next/dev/lock",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Dynamic Phillic",
+  "license": "ISC",
+  "type": "commonjs",
+  "productName": "Mobile Repair Learning App",
+  "build": {
+    "appId": "com.mobilerepair.learn",
+    "productName": "Mobile Repair Learning App",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/out/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "electron/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mobile Repair Learning App",
+      "license": "license.txt"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "electron/assets/icon.png",
+      "category": "public.app-category.education"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 410,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 150,
+          "type": "file"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^40.1.0",
+    "electron-builder": "^26.4.0",
+    "wait-on": "^9.0.3"
+  }
+}
