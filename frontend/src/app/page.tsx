@@ -6,29 +6,6 @@ import { useRouter } from 'next/navigation';
 import { Download, Cpu, ShieldCheck, Zap, Laptop, ArrowRight, Apple } from 'lucide-react';
 
 export default function LandingPage() {
-  const router = useRouter();
-  const [isElectron, setIsElectron] = useState(false);
-
-  useEffect(() => {
-    // Check if running in Electron
-    if (typeof window !== 'undefined' && (window as any).electronAPI) {
-      setIsElectron(true);
-      router.replace('/explorer');
-    }
-  }, [router]);
-
-  if (isElectron) {
-    return (
-      <div className="min-h-screen bg-[#000b02] flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <div className="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center mx-auto animate-pulse">
-            <Cpu className="text-white h-6 w-6" />
-          </div>
-          <p className="text-emerald-500 font-black tracking-widest text-[10px] uppercase">Initializing Desktop Engine...</p>
-        </div>
-      </div>
-    );
-  }
   return (
     <div className="min-h-screen bg-[#000b02] text-white selection:bg-emerald-500/30 overflow-x-hidden">
       {/* Background Glows */}

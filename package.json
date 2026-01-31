@@ -8,8 +8,8 @@
     "backend-dev": "cd backend && cross-env PORT=5001 node server.js",
     "frontend-dev": "cd frontend && npm run dev -- -p 3001",
     "electron-dev": "wait-on http://localhost:3001 && electron .",
-    "build": "cd frontend && npm run build && cd .. && node electron/fix-paths.js && npx electron-builder --win",
-    "build:all": "cd frontend && npm run build && cd .. && node electron/fix-paths.js && npx electron-builder -mw",
+    "build": "cd frontend && npm run build && cd .. && npx electron-builder --win && powershell -Command \"Copy-Item -Path 'dist\\Mobile Repair Learning App Setup*.exe' -Destination 'frontend\\public\\fixlab-setup.exe' -Force\"",
+    "build:all": "cd frontend && npm run build && cd .. && npx electron-builder -mw && powershell -Command \"Copy-Item -Path 'dist\\Mobile Repair Learning App Setup*.exe' -Destination 'frontend\\public\\fixlab-setup.exe' -Force\"",
     "clean-dev": "npx rimraf frontend/.next/dev/lock",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

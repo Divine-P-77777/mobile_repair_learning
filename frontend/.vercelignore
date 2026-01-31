@@ -1,0 +1,19 @@
+# Exclude local build artifacts
+node_modules/
+.next/
+out/
+dist/
+
+# Exclude large binary installers
+public/fixlab-setup.exe
+public/*.exe
+public/*.dmg
+public/*.pkg
+
+# Exclude environment files
+.env
+.env.*
+
+# Exclude OS specific files
+.DS_Store
+Thumbs.db
